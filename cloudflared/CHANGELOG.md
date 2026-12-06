@@ -1,5 +1,14 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.0
+
+Routine update, no action needed.
+
+- Bump cloudflared to 2026.12.0, which includes:
+  - Dependency hardening: `gobwas/ws` bumped to 1.5.0, fixing an out-of-memory crash triggered by oversized WebSocket frames (GO-2026-6940). Typical Home Assistant setups are not affected: the vulnerable code only handles public hostnames that point to non-HTTP services (`tcp://`, `ssh://`, `rdp://`). Your regular `http://` hostname for Home Assistant, WebSockets included, does not use it
+  - Clear error when the tunnel has reached its connection limit (TUN-11063): cloudflared now logs `RateLimitExceeded: tunnel connection limit exceeded` and stops retrying instead of looping. This can only happen if many connectors share the same tunnel token
+  - Completes the region-change handling from 2026.11.1 (TUN-11062); only relevant for accounts using Cloudflare's regional services
+
 ## 2026.11.2
 
 Routine update, no action needed.
