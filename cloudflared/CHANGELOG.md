@@ -1,5 +1,15 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.1
+
+Routine update, no action needed.
+
+- Bump cloudflared to 2026.12.2, which includes:
+  - Dependency hardening: built with Go 1.27.5 and `golang.org/x/net` 0.64.0, fixing six Go standard-library advisories (GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051, GO-2026-7052). Typical Home Assistant setups are not affected in any practical way: the add-on does not route through an HTTPS proxy, its hostnames come from your Cloudflare dashboard, and the remaining findings could at most slow cloudflared down with crafted requests
+  - New startup step (TUN-11524, TUN-11525): before connecting, cloudflared may now fetch its connection settings from Cloudflare. Cloudflare enables this gradually per account, so your startup log may show extra bootstrap lines after a restart; no configuration change is needed
+  - cloudflared now uses Cloudflare's own fork of its QUIC library (TUN-11518), the default transport for the tunnel
+  - Connections to Cloudflare's network now require TLS 1.3 (TUN-11733); Cloudflare already supports it, and the connection from cloudflared to Home Assistant is unchanged
+
 ## 2026.12.0
 
 Routine update, no action needed.
